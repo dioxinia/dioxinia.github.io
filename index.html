@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio Demo — Jane Doe</title>
+  <meta name="description" content="Simple responsive portfolio demo (single HTML file)" />
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#94a3b8;--accent:#7c3aed;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;background:linear-gradient(180deg,#071028 0%, #081226 60%);color:#e6eef8;line-height:1.5}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:grid;place-items:center;font-weight:700;color:white}
+    nav{display:flex;gap:16px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px}
+    nav a:hover{color:#fff;background:var(--glass)}
+    .cta{background:linear-gradient(90deg,var(--accent),#06b6d4);padding:8px 14px;border-radius:8px;color:#021627;text-decoration:none;font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-bottom:36px}
+    .intro h1{font-size:32px;margin:0 0 6px}
+    .intro p{color:var(--muted);margin:0 0 12px}
+    .profile-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .avatar{width:100%;height:260px;border-radius:8px;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect fill="%230b1220" width="100%" height="100%"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23ffffff" font-size="36">Avatar</text></svg>') center/cover no-repeat}
+    .socials{display:flex;gap:10px;margin-top:10px}
+    .chip{background:var(--glass);padding:6px 8px;border-radius:999px;color:var(--muted);font-size:13px}
+
+    /* Sections */
+    section{margin-bottom:28px}
+    h2{margin:0 0 12px;font-size:18px}
+    .grid{display:grid;gap:14px}
+
+    /* Projects grid */
+    .projects{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .project{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+    .project h3{margin:0 0 6px;font-size:16px}
+    .project p{margin:0;color:var(--muted);font-size:13px}
+    .tags{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+    .tag{background:rgba(255,255,255,0.03);padding:6px;border-radius:8px;font-size:12px;color:var(--muted)}
+
+    /* Skills */
+    .skills{display:flex;gap:10px;flex-wrap:wrap}
+    .skill{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.02);color:var(--muted);font-size:13px}
+
+    /* Contact */
+    .contact-form{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+    .contact-form input,.contact-form textarea{grid-column:span 2;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+    .contact-form input[type='email']{grid-column:auto}
+    .contact-form textarea{min-height:110px}
+    .btn{background:linear-gradient(90deg,var(--accent),#06b6d4);padding:10px 12px;border-radius:8px;border:none;color:#021627;font-weight:700;cursor:pointer}
+
+    /* Footer */
+    footer{color:var(--muted);font-size:13px;text-align:center;padding:18px}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .profile-card{order:-1}
+      .contact-form{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">JD</div>
+        <div>
+          <div style="font-weight:700">Jane Doe</div>
+          <div style="font-size:12px;color:var(--muted)">Frontend developer • Designer</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="cta">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <h1>Hi — I’m Jane. I build delightful web experiences.</h1>
+          <p>I design and code accessible, performant websites and web apps. Currently focused on React, HTML, CSS, and accessibility.</p>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
+            <a class="chip" href="#projects">View projects</a>
+            <a class="chip" href="#contact">Hire me</a>
+          </div>
+        </div>
+
+        <aside class="profile-card">
+          <div class="avatar"></div>
+          <h3 style="margin:12px 0 6px">Jane Doe</h3>
+          <p style="margin:0;color:var(--muted)">Frontend Developer — React &amp; UI/UX</p>
+          <div class="socials">
+            <a class="chip" href="#">GitHub</a>
+            <a class="chip" href="#">LinkedIn</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about">
+        <h2>About</h2>
+        <div style="color:var(--muted);max-width:70ch">I’m a frontend developer with a focus on building accessible and polished UI. I enjoy working on component-driven apps, performant layouts, and delightful micro-interactions.
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="grid projects">
+          <div class="project" onclick="openProject(1)">
+            <h3>Project Atlas</h3>
+            <p>Interactive data dashboard for visualizing regional metrics.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">D3</span></div>
+          </div>
+
+          <div class="project" onclick="openProject(2)">
+            <h3>Studio Landing</h3>
+            <p>Marketing site with CMS-driven content and animations.</p>
+            <div class="tags"><span class="tag">Gatsby</span><span class="tag">Netlify</span></div>
+          </div>
+
+          <div class="project" onclick="openProject(3)">
+            <h3>NoteApp</h3>
+            <p>Offline-first note-taking app with sync and markdown support.</p>
+            <div class="tags"><span class="tag">PWA</span><span class="tag">IndexedDB</span></div>
+          </div>
+
+          <div class="project" onclick="openProject(4)">
+            <h3>Portfolio CMS</h3>
+            <p>Headless CMS + frontend template for creators.</p>
+            <div class="tags"><span class="tag">Headless</span><span class="tag">Tailwind</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2>Skills</h2>
+        <div class="skills">
+          <span class="skill">HTML</span>
+          <span class="skill">CSS</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">React</span>
+          <span class="skill">Accessibility</span>
+          <span class="skill">Performance</span>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <form class="contact-form" onsubmit="submitForm(event)">
+          <input name="name" placeholder="Your name" required />
+          <input name="email" type="email" placeholder="Your email" required />
+          <input name="subject" placeholder="Subject" />
+          <textarea name="message" placeholder="Message" required></textarea>
+          <div style="grid-column:span 2;display:flex;justify-content:flex-end">
+            <button class="btn" type="submit">Send message</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Jane Doe — Built with ❤️
+    </footer>
+  </div>
+
+  <script>
+    // small helpers: dynamic year and a basic project modal
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const projects = {
+      1: {title:'Project Atlas',desc:'Interactive data dashboard with charts and filters, responsive across devices.'},
+      2: {title:'Studio Landing',desc:'Marketing site with animations and CMS-driven content.'},
+      3: {title:'NoteApp',desc:'Offline-first PWA note app with sync to cloud.'},
+      4: {title:'Portfolio CMS',desc:'Headless CMS + frontend template for creators.'}
+    }
+
+    function openProject(id){
+      const p = projects[id];
+      if(!p) return;
+      alert(p.title + '\n\n' + p.desc + '\n\n(Replace this with a richer modal or project page)');
+    }
+
+    function submitForm(e){
+      e.preventDefault();
+      const f = e.target;
+      const data = Object.fromEntries(new FormData(f).entries());
+      // for demo: just show a confirmation
+      alert('Thanks, ' + data.name + '! Your message was received. (Demo only)');
+      f.reset();
+    }
+  </script>
+</body>
+</html>
